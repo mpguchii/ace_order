@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Comparador de Ordens</title>
+    <style>
+        body { font-family: Arial, sans-serif; background:#f4f4f4; margin:20px; }
+        h1 { text-align:center; }
+        .ordem { background:white; padding:15px; border-radius:10px; margin-bottom:20px; box-shadow:0 0 5px #ccc; }
+        .materiais { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+        .mat { display:flex; align-items:center; justify-content:space-between; background:#fafafa; padding:6px 8px; border-radius:6px; }
+        .mat img { width:32px; }
+        .resultado { margin-top:10px; font-weight:bold; }
+        .ordem{max-width:600px;margin:auto;margin-bottom:20px} .materiais{grid-template-columns:repeat(auto-fill,minmax(120px,1fr));} input{padding:5px;border:1px solid #ccc;border-radius:5px;} button{padding:8px 12px;border:none;background:#007bff;color:white;border-radius:6px;margin-top:10px;} @media(max-width:600px){.materiais{grid-template-columns:repeat(2,1fr);}img{width:28px;}}
+    </style>
+</head>
+
+<body>
+    <h1>Ace Order Calculator</h1>
+
+    <script>
+        const valores = {
+          "Wood": 12,
+          "Iron": 4,
+          "Steel": 12,
+          "Crystone": 3,
+          "Weapon Crate": 6,
+          "Med Crate": 12,
+          "Food Crate": 4,
+          "ID Card": 3,
+          "Precision Gear": 6,
+          "Integrated Chip": 1,
+          "Energy Core": 0.5
+        };
+        
+        function limpar(ordem){ Object.keys(valores).forEach(m=>{ document.getElementById(`o${ordem}_${m}`).value = 0; }); calc(ordem);} 
+        
+        function calc(ordem) {
+            let totalRecursos = 0;
+            Object.keys(valores).forEach(mat => {
+                const qtd = Number(document.getElementById(`o${ordem}_${mat}`).value || 0);
+                totalRecursos += qtd / valores[mat];
+            });
+        
+            let ampulhetas = totalRecursos;
+            let gemas = ampulhetas * 80;
+        
+            document.getElementById(`resultado${ordem}`).innerText =
+              `Total: ${ampulhetas.toFixed(2)} ampulhetas | ${gemas.toFixed(0)} gemas`;
+        }
+		
+		
+    </script>
+
+    <div id="app"></div>
+
+    <script>
+        function criarOrdem(i){
+          return `
+          <div class='ordem'>
+              <h2>Ordem ${i}</h2>
+              <div class='materiais'>
+                ${Object.keys(valores).map(m=>
+                  `<div class='mat'>
+                      <img style='flex-shrink:0;'  src='${m.replace(/ /g, "_")}.png' />
+                      <input style='width:70px; text-align:center;' oninput="calc(${i})" oninput=\"calc(${i})\" id='o${i}_${m}' type='number' min='0' value='0' style='width:60px'>
+                  </div>`).join('')}
+        		  <button onclick=\"limpar(${i})\" style='margin-top:10px;background:#dc3545;color:white;padding:6px 10px;border-radius:6px;border:none;'>Limpar</button>
+              </div>
+              
+              <div class='resultado' id='resultado${i}'></div>
+          </div>`;
+		  
+        }
+        		
+        document.getElementById('app').innerHTML = criarOrdem(1)+criarOrdem(2)+criarOrdem(3)+criarOrdem(4);
+    </script>
+
+</body>
+
+</html>
